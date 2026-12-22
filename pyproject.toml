@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hikitsugi"
+dynamic = ["version"]
+description = "Durable, budget-aware task runner for coding agents: retries, rate-limit handoff, cost ledger, independent acceptance."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Yaremo" }]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development",
+]
+
+[project.scripts]
+hikitsugi = "hikitsugi.cli:main"
+
+[tool.hatch.version]
+path = "src/hikitsugi/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/hikitsugi", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md",
+           "pyproject.toml", "tools/e2e_acceptance.sh"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hikitsugi"]

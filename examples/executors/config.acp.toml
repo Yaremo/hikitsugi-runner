@@ -1,0 +1,16 @@
+# Example: plug any Agent Client Protocol (ACP) stdio agent into hikitsugi via kind = "acp".
+# Works with ACP-compliant stdio servers (e.g. opencode acp, codex-acp, claude-agent-acp,
+# gemini --acp, or custom JSON-RPC 2.0 ACP servers).
+
+[run]
+lease_s = 120
+env_inherit = "allowlist"
+
+[executors.acp_agent]
+kind = "acp"
+command = ["python3", "tests/fixtures/fake_acp_agent.py"]
+billing = "local"
+# Permission policy for ACP tool calls: "deny" (default) | "allow_read" | "allow"
+acp_permissions = "deny"
+# Abort silent hangs after stall_s seconds with no ACP messages:
+stall_s = 30

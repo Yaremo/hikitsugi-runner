@@ -1,0 +1,16 @@
+# Example: plug any external CLI or custom wrapper into hikitsugi via kind = "shell".
+# Merge into .hikitsugi/config.toml.
+
+[run]
+lease_s = 120
+env_inherit = "allowlist"
+
+[executors.custom_cli]
+kind = "shell"
+command = ["python3", "examples/executors/shell_agent.py"]
+billing = "local"
+# Pass specific host env vars if your CLI needs them:
+env_passthrough = []
+# Set executor-specific env vars (supports "$VAR" expansion):
+[executors.custom_cli.env]
+TARGET_FILE = "hello.txt"

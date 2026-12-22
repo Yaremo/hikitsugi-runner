@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.hikitsugi/state.db*
+.hikitsugi/runs/
+/dist/
+/build/
+*.egg-info/
+.venv/

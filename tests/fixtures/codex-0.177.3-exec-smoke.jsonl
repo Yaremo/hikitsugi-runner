@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a267f0-b485-7293-88fb-9b1604c7e5ce"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"OK, GPT-6, 4","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":12241,"cached_input_tokens":9472,"cache_write_input_tokens":0,"output_tokens":12,"reasoning_output_tokens":0}}
