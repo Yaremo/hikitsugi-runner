@@ -65,7 +65,20 @@ command = ["$W/agents/fixer.sh"]
 billing = "api"
 reserve_usd = 10.0
 EOF
-hikitsugi doctor >/dev/null && ok "doctor: all executors ready" || bad "doctor"
+# doctor exits non-zero when the default `codex` executor is not installed; the scenarios below
+# only use the shell executors and `fake`, so check those instead of requiring codex on PATH.
+hikitsugi doctor --json > "$W/doctor.json"
+python3 - "$W/doctor.json" <<'PY' && ok "doctor: shell executors and fake ready" || bad "doctor"
+import json, sys
+d = json.load(open(sys.argv[1]))
+need = {"fake", "fixer", "limited", "cheater", "sleeper", "paid"}
+st = {e["name"]: e for e in d["executors"]}
+missing = [n for n in sorted(need) if not st.get(n, {}).get("ok")]
+unexpected = [e["name"] for e in d["executors"] if not e["ok"] and e["name"] != "codex"]
+if missing or unexpected:
+    print("doctor problems:", missing, unexpected, file=sys.stderr)
+    sys.exit(1)
+PY
 
 # 1. Rate limit on the first executor -> handoff to the second -> independent check -> accepted.
 id=$(hikitsugi add "fix add" --prompt "make add() correct" -x limited -x fixer --accept "sh check.sh" --json | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
